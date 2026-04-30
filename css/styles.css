@@ -1,0 +1,203 @@
+:root {
+    --bg-a: #f5f1e8;
+    --bg-b: #e8f2f5;
+    --ink: #222222;
+    --muted: #5d5d5d;
+    --accent: #cc4b2f;
+    --accent-dark: #9f321d;
+    --card: #fffdf8;
+    --ok: #1e9d5a;
+    --bad: #b83d3d;
+    --ring: rgba(204, 75, 47, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    font-family: "Sora", sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(204, 75, 47, 0.16), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(23, 132, 190, 0.15), transparent 38%),
+        linear-gradient(130deg, var(--bg-a), var(--bg-b));
+}
+
+.hero-shell {
+    max-width: 1100px;
+    height: 100%;
+    width: 60%;
+    margin: 0 auto;
+    padding: 2.5rem 1rem 3rem;
+}
+
+.hero-card,
+.quiz-card,
+.result-card,
+.admin-card {
+    background: var(--card);
+    border-radius: 1.1rem;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.hero-card {
+    padding: 2.2rem;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-card::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 999px;
+    background: rgba(204, 75, 47, 0.1);
+    right: -70px;
+    top: -80px;
+    z-index: -1;
+}
+
+.brand-mark {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    transition: all 0.75s ease;
+}
+
+.brand-mark:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, var(--accent), var(--accent-dark));
+    background-clip: text;
+    cursor: pointer;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;    
+}
+
+.kicker {
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+}
+
+h1,
+h2,
+h3,
+.nav-brand {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.25rem var(--ring);
+    border-color: var(--accent);
+}
+
+.btn-accent {
+    border: 0;
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    padding: 0.72rem 1rem;
+    font-weight: 600;
+}
+
+.btn-accent:hover,
+.btn-accent:focus {
+    color: #fff;
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+.question-block {
+    padding: 1.1rem;
+    border-radius: 0.85rem;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 0.9rem;
+    background: #fff;
+}
+
+.option-line {
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.6rem;
+}
+
+.option-line:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.badge-soft {
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.72rem;
+    background: rgba(0, 0, 0, 0.07);
+}
+
+.result-ok {
+    border-left: 4px solid var(--ok);
+    background: rgba(30, 157, 90, 0.08);
+}
+
+.result-bad {
+    border-left: 4px solid var(--bad);
+    background: rgba(184, 61, 61, 0.08);
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.9rem;
+}
+
+.stat-card {
+    border-radius: 0.9rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.table-shell {
+    overflow: auto;
+}
+
+.fade-up {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-card,
+    .quiz-card,
+    .result-card,
+    .admin-card {
+        padding: 1rem;
+    }
+
+    .brand-mark {
+        font-size: 1.6rem;
+    }
+}

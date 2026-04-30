@@ -1,0 +1,29 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run: php -S",
+            "type": "shell",
+            "command": "php -S localhost:8000",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run db migration",
+            "type": "shell",
+            "command": "mysql < db/schema.sql",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run db seed",
+            "type": "shell",
+            "command": "mysql < db/seed.sql",
+            "problemMatcher": []
+        }
+    ]
+}

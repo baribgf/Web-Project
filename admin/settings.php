@@ -26,7 +26,7 @@ render_header('Settings', true);
 ?>
 <div class="hero-shell">
     <div class="admin-card p-4 fade-up" style="max-width: 700px; margin: 0 auto;">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-rail mb-3">
             <h2 class="mb-0">Quiz Settings</h2>
             <a class="btn btn-outline-secondary" href="/admin/dashboard.php">Back</a>
         </div>

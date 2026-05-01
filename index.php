@@ -28,17 +28,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 render_header('Start Quiz');
 ?>
-<div class="hero-shell">
+<div class="hero-shell" style="width: 65%;">
     <div class="hero-card fade-up">
-        <div class="d-flex justify-content-between align-items-start flex-wrap">
-            <div>
-                <div class="d-flex justify-content-between align-items-center gap-3">
-                    <div class="brand-mark"><?= app_name(); ?></div>
-                    <a class="btn btn-outline-dark" href="/admin/login.php">Admin Login</a>
+        <div class="section-rail mb-4">
+            <div class="brand-mark"><?= app_name(); ?></div>
+            <a class="btn btn-outline-dark" href="/admin/login.php">Admin Login</a>
+        </div>
+
+        <div class="row g-4 align-items-end">
+            <div class="col-lg-7">
+                <div class="page-lede">
+                    <div class="kicker mb-2">Quick start</div>
+                    <h1 class="mb-3">Practice fast. Score fair.</h1>
+                    <p class="text-secondary mb-0">Start a temporary quiz session with randomized SCQ and MCQ
+                        questions, then review your score instantly when you finish.</p>
                 </div>
-                <h1 class="my-3">Practice Fast. Score Fair.</h1>
-                <p class="text-secondary mb-0">Start a temporary quiz session with randomized SCQ/MCQ questions and
-                    instant grading.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="page-chips justify-content-lg-center">
+                    <div class="page-chip"><strong>Random</strong> question order</div>
+                    <div class="page-chip"><strong>Instant</strong> grading</div>
+                    <div class="page-chip"><strong>Admin</strong> controls</div>
+                </div>
             </div>
         </div>
 
@@ -48,10 +59,10 @@ render_header('Start Quiz');
 
         <form class="mt-4" method="post" novalidate>
             <label class="form-label" for="username">Choose a Username</label>
-            <input id="username" name="username" class="form-control w-75" maxlength="100" required
-                placeholder="e.g. bari">
+            <input id="username" name="username" class="form-control" maxlength="100" required
+                placeholder="e.g. imane">
             <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
-                <small class="text-secondary">Quiz length is configured by the administrator.</small>
+                <small class="field-hint">Quiz length is configured by the administrator.</small>
                 <button type="submit" class="btn btn-accent">Start Quiz</button>
             </div>
         </form>

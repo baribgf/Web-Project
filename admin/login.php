@@ -36,10 +36,10 @@ render_header('Admin Login', true);
 
         <form method="post">
             <label class="form-label" for="username">Username</label>
-            <input id="username" name="username" class="form-control mb-3" required>
+            <input id="username" name="username" class="form-control mb-3" autocomplete="username" required>
 
             <label class="form-label" for="password">Password</label>
-            <input id="password" type="password" name="password" class="form-control mb-3" required>
+            <input id="password" type="password" name="password" class="form-control mb-3" autocomplete="current-password" required>
 
             <div class="d-flex justify-content-between gap-2">
                 <a href="/" class="btn align-content-center btn-outline-secondary">Back to Home</a>

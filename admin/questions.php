@@ -26,7 +26,7 @@ render_header('Questions', true);
 ?>
 <div class="hero-shell">
     <div class="admin-card p-4 fade-up">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div class="section-rail mb-3">
             <h2 class="mb-0">Question Bank</h2>
             <div class="d-flex gap-2">
                 <a class="btn align-content-center btn-outline-secondary" href="/admin/dashboard.php">Back</a>
@@ -55,7 +55,7 @@ render_header('Questions', true);
                             <td><?= e($question['category_name'] ?: 'None'); ?></td>
                             <td><?= (int) $question['answer_count']; ?></td>
                             <td>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
                                     <a class="btn btn-sm btn-light" href="/admin/question_form.php?id=<?= (int) $question['id']; ?>">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                             class="bi bi-pencil-square" viewBox="0 0 16 16">

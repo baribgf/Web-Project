@@ -180,7 +180,7 @@ render_header($editing ? 'Edit Question' : 'Add Question', true);
 ?>
 <div class="hero-shell">
     <div class="admin-card p-4 fade-up">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="section-rail mb-3">
             <h2 class="mb-0"><?= $editing ? 'Edit Question' : 'Add Question'; ?></h2>
             <a class="btn btn-outline-secondary" href="/admin/questions.php">Back</a>
         </div>
@@ -217,7 +217,10 @@ render_header($editing ? 'Edit Question' : 'Add Question', true);
                 </div>
             </div>
 
-            <label class="form-label">Answer Options</label>
+            <div class="section-rail mb-2">
+                <label class="form-label mb-0">Answer Options</label>
+                <span class="field-hint">Mark one answer for SCQ or multiple for MCQ.</span>
+            </div>
             <div id="answers-wrap" class="mb-2">
             </div>
 

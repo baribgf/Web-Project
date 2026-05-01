@@ -19,14 +19,14 @@ render_header('Results');
 ?>
 <div class="hero-shell">
     <div class="result-card p-4 fade-up">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div class="section-rail mb-3">
             <div>
                 <h2 class="mb-1">Results Summary</h2>
                 <p class="text-secondary mb-0">Participant: <strong><?= e($result['username']); ?></strong></p>
             </div>
-            <div class="d-flex gap-1">
+            <div class="d-flex flex-wrap gap-2">
                 <a href="/quiz.php" class="btn btn-outline-dark btn-sm">Try Another Quiz</a>
-                <form method="post" action="/exit.php" class="ms-3">
+                <form method="post" action="/exit.php" class="m-0">
                     <button type="submit" class="btn btn-outline-danger btn-sm">Exit Quiz</button>
                 </form>
             </div>
@@ -40,6 +40,10 @@ render_header('Results');
             <div class="stat-card">
                 <div class="text-secondary">Percentage</div>
                 <h3 class="mb-0"><?= e((string) $result['percentage']); ?>%</h3>
+            </div>
+            <div class="stat-card">
+                <div class="text-secondary">Performance</div>
+                <h3 class="mb-0"><?= ((float) $result['percentage'] >= 70) ? 'Strong' : 'Keep going'; ?></h3>
             </div>
         </div>
 
@@ -62,8 +66,8 @@ render_header('Results');
                         $isSelected = isset($selectedSet[$aid]);
                         $isCorrect = isset($correctSet[$aid]);
                         ?>
-                        <li class="text-<?= $isSelected ? 'dark' : 'secondary'; ?>">
-                            <?= e($answer['text']); ?>
+                        <li class="text-<?= $isSelected ? 'dark' : 'secondary'; ?> d-flex align-items-center gap-2">
+                            <span><?= e($answer['text']); ?></span>
                             <?php if ($isCorrect): ?>
                                 <strong class="text-success">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"

@@ -1,9 +1,39 @@
 const answersWrap = document.getElementById('answers-wrap');
+const questionTypeSelect = document.getElementById('question-type');
+
+function syncAnswerControls() {
+    if (!answersWrap) {
+        return;
+    }
+
+    const isScq = questionTypeSelect?.value === 'SCQ';
+
+    Array.from(answersWrap.querySelectorAll('.answer-row')).forEach((row, index) => {
+        const input = row.querySelector('.correct-toggle');
+        const label = row.querySelector('.correct-label');
+
+        if (!input || !label) {
+            return;
+        }
+
+        if (isScq) {
+            input.type = 'radio';
+            input.name = 'correct_single';
+            input.value = String(index);
+            label.textContent = 'Mark correct';
+        } else {
+            input.type = 'checkbox';
+            input.name = 'correct_multi[]';
+            input.value = String(index);
+            label.textContent = 'Correct';
+        }
+    });
+}
 
 function addAnswer() {
     const index = answersWrap.children.length;
     const row = document.createElement('div');
-    row.className = 'row g-2 mb-2';
+    row.className = 'row g-2 mb-2 answer-row';
     row.innerHTML = `
         <div class="col-md-8">
             <input name="answers[]" class="form-control" placeholder="Answer option" required>
@@ -11,7 +41,7 @@ function addAnswer() {
         <div class="col-md-3 d-flex align-items-center">
             <div class="form-check">
                 <input id="correct-${index}" class="form-check-input correct-toggle" type="checkbox" name="correct_multi[]" value="${index}">
-                <label for="correct-${index}" class="form-check-label">Correct</label>
+                <label for="correct-${index}" class="form-check-label correct-label">Correct</label>
             </div>
         </div>
         <div class="col-md-1 d-flex align-items-center">
@@ -25,17 +55,16 @@ function addAnswer() {
         </div>
     `;
     answersWrap.appendChild(row);
-
-    const isScq = document.getElementById('question-type')?.value === 'SCQ';
-    if (isScq) {
-        row.querySelector('.correct-toggle').type = 'radio';
-        row.querySelector('.correct-toggle').name = 'correct_single';
-    }
+    syncAnswerControls();
 }
 
 const addAnswerBtn = document.getElementById('add-answer-btn');
 if (answersWrap && addAnswerBtn) {
     addAnswerBtn.addEventListener('click', addAnswer);
+}
+
+if (questionTypeSelect) {
+    questionTypeSelect.addEventListener('change', syncAnswerControls);
 }
 
 addAnswer(); // Add initial answer field

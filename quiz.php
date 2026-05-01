@@ -34,16 +34,17 @@ render_header('Quiz');
 ?>
 <div class="hero-shell">
     <div class="quiz-card p-4 fade-up">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div class="section-rail mb-3">
             <div>
-                <div class="d-flex align-items-center gap-2">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
                     <h2 class="mb-1">Quiz Session</h2>
-                    <span class="badge-soft h-50"><?= count($questions); ?> Questions</span>
+                    <span class="badge-soft"><?= count($questions); ?> Questions</span>
                 </div>
                 <p class="text-secondary mb-0">Participant: <strong><?= e($quiz['username']); ?></strong></p>
             </div>
-            <div>
-                <form method="post" action="/exit.php" class="ms-3">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge-soft" data-tone="muted">Answer all questions before submitting</span>
+                <form method="post" action="/exit.php" class="m-0">
                     <button type="submit" class="btn btn-outline-danger btn-sm">Exit Quiz</button>
                 </form>
             </div>

@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = normalize_username($_POST['username'] ?? '');
 
     if ($username === '' || mb_strlen($username) < 3) {
-        $error = 'Please enter a username with at least 3 characters.';
+        $error = 'Username must be at least 3 characters.';
     } else {
         $_SESSION[quiz_session_key()] = [
             'username' => $username,
@@ -21,49 +21,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($questionCount > 0) {
             redirect('/quiz.php');
         } else {
-            $error = 'No questions are available yet. Please contact the administrator.';
+            $error = 'No questions available. Contact administrator.';
         }
     }
 }
 
 render_header('Start Quiz');
 ?>
-<div class="hero-shell" style="width: 65%;">
+<div class="hero-shell">
     <div class="hero-card fade-up">
-        <div class="section-rail mb-4">
-            <div class="brand-mark"><?= app_name(); ?></div>
-            <a class="btn btn-outline-dark" href="/admin/login.php">Admin Login</a>
+        <div style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <div class="brand-mark"><?= app_name(); ?></div>
+                <a class="btn btn-outline-dark btn-sm" href="/admin/login.php">Admin</a>
+            </div>
         </div>
 
-        <div class="row g-4 align-items-end">
-            <div class="col-lg-7">
-                <div class="page-lede">
-                    <div class="kicker mb-2">Quick start</div>
-                    <h1 class="mb-3">Practice fast. Score fair.</h1>
-                    <p class="text-secondary mb-0">Start a temporary quiz session with randomized SCQ and MCQ
-                        questions, then review your score instantly when you finish.</p>
-                </div>
-            </div>
-            <div class="col-lg-5">
-                <div class="page-chips justify-content-lg-center">
-                    <div class="page-chip"><strong>Random</strong> question order</div>
-                    <div class="page-chip"><strong>Instant</strong> grading</div>
-                    <div class="page-chip"><strong>Admin</strong> controls</div>
-                </div>
-            </div>
+        <h1 style="margin-bottom: 0.5rem;">Quick Quiz</h1>
+        <p class="text-secondary" style="margin-bottom: 1.5rem;">Test your knowledge with randomized questions</p>
+
+        <div class="page-chips">
+            <div class="page-chip"><strong>Random</strong> Questions</div>
+            <div class="page-chip"><strong>Instant</strong> Results</div>
+            <div class="page-chip"><strong>Admin</strong> Panel</div>
         </div>
 
         <?php if ($error): ?>
-            <div class="alert alert-danger mt-4 mb-0"><?= e($error); ?></div>
+            <div class="alert alert-danger mt-4" style="margin-bottom: 1.5rem;"><?= e($error); ?></div>
         <?php endif; ?>
 
-        <form class="mt-4" method="post" novalidate>
-            <label class="form-label" for="username">Choose a Username</label>
-            <input id="username" name="username" class="form-control" maxlength="100" required
-                placeholder="e.g. imane">
-            <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
-                <small class="field-hint">Quiz length is configured by the administrator.</small>
-                <button type="submit" class="btn btn-accent">Start Quiz</button>
+        <form method="post" style="margin-top: 2rem;">
+            <label class="form-label" for="username">Your Username</label>
+            <input id="username" name="username" class="form-control" maxlength="100" required placeholder="Enter username">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
+                <small class="text-secondary">Randomized quiz with instant grading</small>
+                <button type="submit" class="btn btn-accent">Start →</button>
             </div>
         </form>
     </div>

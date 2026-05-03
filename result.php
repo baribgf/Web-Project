@@ -19,63 +19,57 @@ render_header('Results');
 ?>
 <div class="hero-shell">
     <div class="result-card p-4 fade-up">
-        <div class="section-rail mb-3">
+        <div class="section-rail">
             <div>
-                <h2 class="mb-1">Results Summary</h2>
-                <p class="text-secondary mb-0">Participant: <strong><?= e($result['username']); ?></strong></p>
+                <h2 style="margin-bottom: 0.25rem;">Results</h2>
+                <p class="text-secondary" style="margin: 0;">Player: <strong><?= e($result['username']); ?></strong></p>
             </div>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="/quiz.php" class="btn btn-outline-dark btn-sm">Try Another Quiz</a>
-                <form method="post" action="/exit.php" class="m-0">
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Exit Quiz</button>
+            <div style="display: flex; gap: 1rem;">
+                <a href="/index.php" class="btn btn-outline-dark btn-sm">New Quiz</a>
+                <form method="post" action="/exit.php" style="margin: 0;">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Exit</button>
                 </form>
             </div>
         </div>
 
-        <div class="stat-grid mb-4">
+        <div class="stat-grid">
             <div class="stat-card">
-                <div class="text-secondary">Score</div>
-                <h3 class="mb-0"><?= (int) $result['score']; ?> / <?= (int) $result['total']; ?></h3>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Score</div>
+                <h3 style="margin: 0.5rem 0; color: var(--primary);"><?= (int) $result['score']; ?>/<?= (int) $result['total']; ?></h3>
             </div>
             <div class="stat-card">
-                <div class="text-secondary">Percentage</div>
-                <h3 class="mb-0"><?= e((string) $result['percentage']); ?>%</h3>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Percentage</div>
+                <h3 style="margin: 0.5rem 0; color: var(--primary);"><?= e((string) $result['percentage']); ?>%</h3>
             </div>
             <div class="stat-card">
-                <div class="text-secondary">Performance</div>
-                <h3 class="mb-0"><?= ((float) $result['percentage'] >= 70) ? 'Strong' : 'Keep going'; ?></h3>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Status</div>
+                <h3 style="margin: 0.5rem 0; color: <?= ((float) $result['percentage'] >= 70) ? 'var(--success)' : 'var(--danger)'; ?>;">
+                    <?= ((float) $result['percentage'] >= 70) ? 'Pass' : 'Retake'; ?>
+                </h3>
             </div>
         </div>
 
         <?php foreach ($result['details'] as $idx => $detail): ?>
             <?php $question = $questionMap[(int) $detail['question_id']] ?? null; ?>
-            <?php if (!$question) {
-                continue;
-            } ?>
+            <?php if (!$question) continue; ?>
             <div class="question-block <?= $detail['is_correct'] ? 'result-ok' : 'result-bad'; ?> fade-up">
-                <h5>Q<?= $idx + 1; ?>. <?= e($question['text']); ?></h5>
-                <div class="small text-secondary mb-2">Type: <?= e($question['type']); ?></div>
+                <h5 style="margin-bottom: 0.5rem;">Q<?= $idx + 1; ?>. <?= e($question['text']); ?></h5>
+                <div class="text-secondary" style="font-size: 0.85rem; margin-bottom: 1rem;">Type: <?= e($question['type']); ?></div>
                 <?php
                 $selectedSet = array_flip(array_map('intval', $detail['selected']));
                 $correctSet = array_flip(array_map('intval', $detail['correct']));
                 ?>
-                <ul class="mb-1">
+                <ul style="margin: 0;">
                     <?php foreach ($question['answers'] as $answer): ?>
                         <?php
                         $aid = (int) $answer['id'];
                         $isSelected = isset($selectedSet[$aid]);
                         $isCorrect = isset($correctSet[$aid]);
                         ?>
-                        <li class="text-<?= $isSelected ? 'dark' : 'secondary'; ?> d-flex align-items-center gap-2">
+                        <li style="color: <?= $isSelected ? 'var(--text)' : 'var(--text-muted)'; ?>;">
                             <span><?= e($answer['text']); ?></span>
                             <?php if ($isCorrect): ?>
-                                <strong class="text-success">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                        class="bi bi-check-lg" viewBox="0 0 16 16" style="vertical-align: center;">
-                                        <path
-                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z" />
-                                    </svg>
-                                </strong>
+                                <strong style="color: var(--success); margin-left: auto;">✓</strong>
                             <?php endif; ?>
                         </li>
                     <?php endforeach; ?>

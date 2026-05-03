@@ -1,4 +1,4 @@
-# ImaQuiz - Online Quiz Platform
+# LinaQuiz - Online Quiz Platform
 
 A mini-project implementation for the Web Programming assignment:
 - Admin authentication

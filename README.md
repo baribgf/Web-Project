@@ -1,4 +1,4 @@
-# LinaQuiz - Online Quiz Platform
+# BariQuiz - Online Quiz Platform
 
 A mini-project implementation for the Web Programming assignment:
 - Admin authentication

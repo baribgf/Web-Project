@@ -30,32 +30,36 @@ render_header('Start Quiz');
 ?>
 <div class="hero-shell">
     <div class="hero-card fade-up">
-        <div style="margin-bottom: 2rem;">
+        <div style="margin-bottom: 2.5rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
                 <div class="brand-mark"><?= app_name(); ?></div>
-                <a class="btn btn-outline-dark btn-sm" href="/admin/login.php">Admin</a>
+                <a class="btn btn-outline-dark btn-sm" href="/admin/login.php">Admin Portal</a>
             </div>
         </div>
 
-        <h1 style="margin-bottom: 0.5rem;">Quick Quiz</h1>
-        <p class="text-secondary" style="margin-bottom: 1.5rem;">Test your knowledge with randomized questions</p>
+        <div style="margin-bottom: 2rem;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h1 style="margin-bottom: 1rem;">Ready to Test?</h1>
+                <p class="text-secondary" style="font-size: 1.05rem;">Challenge yourself with smart quizzes and instant feedback</p>
+            </div>
 
-        <div class="page-chips">
-            <div class="page-chip"><strong>Random</strong> Questions</div>
-            <div class="page-chip"><strong>Instant</strong> Results</div>
-            <div class="page-chip"><strong>Admin</strong> Panel</div>
+            <div class="page-chips" style="justify-content: center;">
+                <div class="page-chip">⚡ <strong>Instant</strong> Results</div>
+                <div class="page-chip">🎲 <strong>Random</strong> Questions</div>
+                <div class="page-chip">🏆 <strong>Track</strong> Progress</div>
+            </div>
         </div>
 
         <?php if ($error): ?>
-            <div class="alert alert-danger mt-4" style="margin-bottom: 1.5rem;"><?= e($error); ?></div>
+            <div class="alert alert-danger" style="margin-bottom: 1.5rem;"><?= e($error); ?></div>
         <?php endif; ?>
 
-        <form method="post" style="margin-top: 2rem;">
-            <label class="form-label" for="username">Your Username</label>
-            <input id="username" name="username" class="form-control" maxlength="100" required placeholder="Enter username">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
-                <small class="text-secondary">Randomized quiz with instant grading</small>
-                <button type="submit" class="btn btn-accent">Start →</button>
+        <form method="post">
+            <label class="form-label" for="username">Enter Your Name</label>
+            <input id="username" name="username" class="form-control" maxlength="100" required placeholder="Your awesome username...">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <small class="text-secondary">Begin your quiz journey</small>
+                <button type="submit" class="btn btn-accent">Start Quiz →</button>
             </div>
         </form>
     </div>

@@ -12,7 +12,7 @@ return [
         'charset' => 'utf8mb4',
     ],
     'app' => [
-        'name' => 'LinaQuiz',
+        'name' => 'BariQuiz',
         'admin_session_key' => 'admin_id',
         'quiz_session_key' => 'quiz_context',
     ],

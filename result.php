@@ -21,10 +21,10 @@ render_header('Results');
     <div class="result-card p-4 fade-up">
         <div class="section-rail">
             <div>
-                <h2 style="margin-bottom: 0.25rem;">Results</h2>
-                <p class="text-secondary" style="margin: 0;">Player: <strong><?= e($result['username']); ?></strong></p>
+                <h2 style="margin-bottom: 0.25rem;">Results!</h2>
+                <p class="text-secondary" style="margin: 0;">Player: <span style="color: var(--primary); font-weight: 600;"><?= e($result['username']); ?></span></p>
             </div>
-            <div style="display: flex; gap: 1rem;">
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="/index.php" class="btn btn-outline-dark btn-sm">New Quiz</a>
                 <form method="post" action="/exit.php" style="margin: 0;">
                     <button type="submit" class="btn btn-outline-danger btn-sm">Exit</button>
@@ -34,17 +34,17 @@ render_header('Results');
 
         <div class="stat-grid">
             <div class="stat-card">
-                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Score</div>
-                <h3 style="margin: 0.5rem 0; color: var(--primary);"><?= (int) $result['score']; ?>/<?= (int) $result['total']; ?></h3>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">📈 Score</div>
+                <h3 style="margin: 0.75rem 0; color: var(--primary);"><?= (int) $result['score']; ?>/<?= (int) $result['total']; ?></h3>
             </div>
             <div class="stat-card">
-                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Percentage</div>
-                <h3 style="margin: 0.5rem 0; color: var(--primary);"><?= e((string) $result['percentage']); ?>%</h3>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">📊 Percentage</div>
+                <h3 style="margin: 0.75rem 0; color: var(--secondary);"><?= e((string) $result['percentage']); ?>%</h3>
             </div>
             <div class="stat-card">
-                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">Status</div>
-                <h3 style="margin: 0.5rem 0; color: <?= ((float) $result['percentage'] >= 70) ? 'var(--success)' : 'var(--danger)'; ?>;">
-                    <?= ((float) $result['percentage'] >= 70) ? 'Pass' : 'Retake'; ?>
+                <div class="text-secondary" style="font-size: 0.85rem; text-transform: uppercase;">🏆 Status</div>
+                <h3 style="margin: 0.75rem 0; color: <?= ((float) $result['percentage'] >= 70) ? 'var(--success)' : 'var(--danger)'; ?>;">
+                    <?= ((float) $result['percentage'] >= 70) ? '✓ Pass' : '↻ Retry'; ?>
                 </h3>
             </div>
         </div>
@@ -53,7 +53,9 @@ render_header('Results');
             <?php $question = $questionMap[(int) $detail['question_id']] ?? null; ?>
             <?php if (!$question) continue; ?>
             <div class="question-block <?= $detail['is_correct'] ? 'result-ok' : 'result-bad'; ?> fade-up">
-                <h5 style="margin-bottom: 0.5rem;">Q<?= $idx + 1; ?>. <?= e($question['text']); ?></h5>
+                <h5 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <?= $detail['is_correct'] ? '✓' : '✗'; ?> Q<?= $idx + 1; ?>: <?= e($question['text']); ?>
+                </h5>
                 <div class="text-secondary" style="font-size: 0.85rem; margin-bottom: 1rem;">Type: <?= e($question['type']); ?></div>
                 <?php
                 $selectedSet = array_flip(array_map('intval', $detail['selected']));

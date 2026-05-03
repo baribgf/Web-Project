@@ -176,38 +176,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_header($editing ? 'Edit Question' : 'Add Question', true);
+render_header($editing ? 'Edit Question' : 'New Question', true);
 ?>
 <div class="hero-shell">
     <div class="admin-card p-4 fade-up">
         <div class="section-rail mb-3">
-            <h2 class="mb-0"><?= $editing ? 'Edit Question' : 'Add Question'; ?></h2>
-            <a class="btn btn-outline-secondary" href="/admin/questions.php">Back</a>
+            <h2 class="mb-0"><?= $editing ? '✏️ Edit Question' : '➕ Create Question'; ?></h2>
+            <a class="btn align-content-center btn-outline-secondary" href="/admin/questions.php">← Back</a>
         </div>
 
         <?php if ($error): ?>
-            <div class="alert alert-danger"><?= e($error); ?></div>
+            <div class="alert alert-danger" style="background: rgba(255, 68, 68, 0.1); border-left: 4px solid #ff4444; color: #ff4444;">✗ <?= e($error); ?></div>
         <?php endif; ?>
 
         <form method="post">
-            <label class="form-label">Question Text</label>
-            <textarea name="question_text" class="form-control mb-3" rows="3"
-                required placeholder="Enter some question here.."><?= e($question['question_text']); ?></textarea>
+            <div style="margin-bottom: 2rem; padding: 1.2rem; background: rgba(212, 175, 55, 0.08); border-radius: 12px; border-left: 4px solid var(--primary);">
+                <label class="form-label" style="color: var(--primary); font-weight: 600; margin-bottom: 0.8rem; display: block;">📝 Question Text</label>
+                <textarea name="question_text" class="form-control" rows="4" required placeholder="Enter your question here..." style="background: rgba(30, 40, 60, 0.7); border: 2px solid rgba(212, 175, 55, 0.2); color: var(--text);"><?= e($question['question_text']); ?></textarea>
+            </div>
 
             <div class="row g-3 mb-3">
                 <div class="col-md-6">
-                    <label class="form-label" for="question-type">Type</label>
+                    <label class="form-label" for="question-type" style="color: var(--text); font-weight: 600;">🎯 Question Type</label>
                     <select id="question-type" name="type" class="form-select">
-                        <option value="SCQ" <?= $question['type'] === 'SCQ' ? 'selected' : ''; ?>>SCQ (Single Choice)
-                        </option>
-                        <option value="MCQ" <?= $question['type'] === 'MCQ' ? 'selected' : ''; ?>>MCQ (Multiple Choice)
-                        </option>
+                        <option value="SCQ" <?= $question['type'] === 'SCQ' ? 'selected' : ''; ?>>SCQ - Single Choice Question</option>
+                        <option value="MCQ" <?= $question['type'] === 'MCQ' ? 'selected' : ''; ?>>MCQ - Multiple Choice Question</option>
                     </select>
                 </div>
                 <div class="col-md-6">
-                    <label class="form-label" for="category-id">Category</label>
+                    <label class="form-label" for="category-id" style="color: var(--text); font-weight: 600;">🏷️ Category</label>
                     <select id="category-id" name="category_id" class="form-select">
-                        <option value="">No Category</option>
+                        <option value="">— No Category</option>
                         <?php foreach ($categories as $category): ?>
                             <option value="<?= (int) $category['id']; ?>" <?= (string) $question['category_id'] === (string) $category['id'] ? 'selected' : ''; ?>>
                                 <?= e($category['name']); ?>
@@ -217,18 +216,18 @@ render_header($editing ? 'Edit Question' : 'Add Question', true);
                 </div>
             </div>
 
-            <div class="section-rail mb-2">
-                <label class="form-label mb-0">Answer Options</label>
-                <span class="field-hint">Mark one answer for SCQ or multiple for MCQ.</span>
-            </div>
-            <div id="answers-wrap" class="mb-2">
+            <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(30, 144, 255, 0.08); border-radius: 12px; border-left: 4px solid var(--secondary);">
+                <p style="color: var(--secondary); margin: 0; font-weight: 600;">💡 Answer Options</p>
+                <p class="text-secondary" style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">Mark one answer for SCQ, or multiple answers for MCQ</p>
             </div>
 
-            <button type="button" id="add-answer-btn" class="btn btn-outline-dark btn-sm mt-2 mb-3">Add Answer</button>
+            <div id="answers-wrap" class="mb-3"></div>
 
-            <div class="text-end">
-                <button type="submit"
-                    class="btn btn-accent"><?= $editing ? 'Update Question' : 'Create Question'; ?></button>
+            <button type="button" id="add-answer-btn" class="btn btn-outline-dark btn-sm mb-3" style="border-color: rgba(212, 175, 55, 0.4); color: var(--text); transition: all 0.3s ease;">➕ Add Answer Option</button>
+
+            <div class="d-flex justify-content-between gap-2">
+                <a href="/admin/questions.php" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-accent"><?= $editing ? '💾 Update Question' : '✓ Create Question'; ?></button>
             </div>
         </form>
     </div>

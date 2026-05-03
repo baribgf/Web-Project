@@ -36,13 +36,13 @@ render_header('Quiz');
     <div class="quiz-card p-4 fade-up">
         <div class="section-rail">
             <div>
-                <h2 style="margin-bottom: 0.25rem;">Quiz</h2>
-                <p class="text-secondary" style="margin: 0;">Player: <strong><?= e($quiz['username']); ?></strong></p>
+                <h2 style="margin-bottom: 0.25rem;">🚀 Quiz Time!</h2>
+                <p class="text-secondary" style="margin: 0;">Player: <span style="color: var(--primary); font-weight: 600;"><?= e($quiz['username']); ?></span></p>
             </div>
-            <div style="display: flex; gap: 1rem; align-items: center;">
-                <span class="badge-soft" data-tone="muted"><?= count($questions); ?> Questions</span>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <span class="badge-soft">📊 <?= count($questions); ?> Questions</span>
                 <form method="post" action="/exit.php" style="margin: 0;">
-                    <button type="submit" class="btn btn-outline-danger btn-sm">Exit</button>
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Exit Quiz</button>
                 </form>
             </div>
         </div>
@@ -51,14 +51,14 @@ render_header('Quiz');
             <?php foreach ($questions as $index => $question): ?>
                 <div class="question-block fade-up">
                     <div style="display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 0.75rem;">
-                        <h5 style="margin: 0; flex: 1;">Q<?= $index + 1; ?>. <?= e($question['text']); ?></h5>
+                        <h5 style="margin: 0; flex: 1;">Q<?= $index + 1; ?> • <?= e($question['text']); ?></h5>
                         <span class="badge-soft"><?= e($question['type']); ?></span>
                     </div>
                     <?php if (!empty($question['category'])): ?>
-                        <small class="text-secondary" style="display: block; margin-bottom: 1rem;">Category: <?= e($question['category']); ?></small>
+                        <small class="text-secondary" style="display: block; margin-bottom: 1rem;">📁 <?= e($question['category']); ?></small>
                     <?php endif; ?>
 
-                    <div class="d-flex flex-column">
+                    <div>
                         <?php foreach ($question['answers'] as $answer): ?>
                             <label class="option-line">
                                 <?php if ($question['type'] === 'SCQ'): ?>
@@ -74,7 +74,7 @@ render_header('Quiz');
             <?php endforeach; ?>
 
             <div class="text-end mt-4">
-                <button type="submit" class="btn btn-accent">Submit Quiz</button>
+                <button type="submit" class="btn btn-accent">Submit Quiz ✓</button>
             </div>
         </form>
     </div>

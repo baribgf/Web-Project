@@ -30,15 +30,22 @@ render_header('Attempts', true);
 <div class="hero-shell">
     <div class="admin-card p-4 fade-up">
         <div class="section-rail mb-3">
-            <h2 class="mb-0">User Attempts</h2>
-            <a class="btn btn-outline-secondary" href="/admin/dashboard.php">Back</a>
+            <h2 class="mb-0">📈 Quiz Attempts</h2>
+            <a class="btn align-content-center btn-outline-secondary" href="/admin/dashboard.php">← Back</a>
+        </div>
+
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(30, 144, 255, 0.08); border-radius: 12px; border-left: 4px solid var(--secondary);">
+            <p class="text-secondary" style="margin: 0;">
+                <strong style="color: var(--secondary);">Page <?= $current_page; ?> of <?= $total_pages; ?></strong> | 
+                Showing quiz performance history and user progress
+            </p>
         </div>
 
         <div class="table-shell">
-            <table class="table table-hover align-middle">
+            <table class="table align-middle">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>ID</th>
                         <th>Username</th>
                         <th>Score</th>
                         <th>Percentage</th>
@@ -49,12 +56,20 @@ render_header('Attempts', true);
                 <tbody>
                     <?php foreach ($attempts as $attempt): ?>
                         <tr>
-                            <td><?= (int) $attempt['id']; ?></td>
-                            <td><?= e($attempt['username']); ?></td>
-                            <td><?= (int) $attempt['score']; ?> / <?= (int) $attempt['total_questions']; ?></td>
-                            <td><?= number_format((float) $attempt['percentage'], 2); ?>%</td>
-                            <td><?= e($attempt['started_at']); ?></td>
-                            <td><?= e($attempt['finished_at']); ?></td>
+                            <td style="color: var(--primary); font-weight: 700;"><?= (int) $attempt['id']; ?></td>
+                            <td><strong><?= e($attempt['username']); ?></strong></td>
+                            <td>
+                                <span style="color: <?= ((float) $attempt['percentage'] >= 70) ? '#00d084' : '#ff6b35'; ?>; font-weight: 600;">
+                                    <?= (int) $attempt['score']; ?> / <?= (int) $attempt['total_questions']; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <span style="color: <?= ((float) $attempt['percentage'] >= 70) ? 'var(--secondary)' : '#ff4444'; ?>; font-weight: 600;">
+                                    <?= number_format((float) $attempt['percentage'], 1); ?>%
+                                </span>
+                            </td>
+                            <td><small style="color: var(--text-muted);"><?= e($attempt['started_at']); ?></small></td>
+                            <td><small style="color: var(--accent-3);"><?= e($attempt['finished_at']); ?></small></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
